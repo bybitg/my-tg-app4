@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clicker Test</title>
+  <style>
+    body {
+      background: #0b0b0d;
+      color: white;
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 { color: #d4af37; }
+
+    .card {
+      background: #171719;
+      border: 1px solid #303034;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+
+    #counter {
+      font-size: 70px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 4px;
+    }
+
+    #clickButton {
+      background: #d4af37;
+      color: #111;
+    }
+
+    #resetButton {
+      background: #303034;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    td, th {
+      padding: 14px 8px;
+      text-align: left;
+      border-bottom: 1px solid #303034;
+      overflow-wrap: anywhere;
+    }
+
+    th { color: #d4af37; }
+    #status { color: #7cdb9a; }
+  </style>
+</head>
+<body>
+  <h1>CLICKER TEST</h1>
+  <p>Проверка сохранения данных</p>
+
+  <div class="card">
+    <div>Количество нажатий</div>
+    <div id="counter">0</div>
+
+    <button id="clickButton">+1 Нажатие</button>
+    <button id="resetButton">Сбросить</button>
+
+    <p id="status">Данные загружены</p>
+  </div>
+
+  <div class="card">
+    <h2>Таблица данных</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Параметр</th>
+          <th>Значение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Всего нажатий</td>
+          <td id="tableCounter">0</td>
+        </tr>
+        <tr>
+          <td>Последнее изменение</td>
+          <td id="lastUpdate">—</td>
+        </tr>
+        <tr>
+          <td>Хранение</td>
+          <td>Браузер</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const KEY = "clicker_test_v1";
+
+    let data = { clicks: 0, updatedAt: null };
+
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (
+          Number.isSafeInteger(parsed.clicks) &&
+          parsed.clicks >= 0
+        ) {
+          data = parsed;
+        }
+      }
+    } catch (error) {
+      console.error("Ошибка загрузки", error);
+    }
+
+    const counter = document.getElementById("counter");
+    const tableCounter = document.getElementById("tableCounter");
+    const lastUpdate = document.getElementById("lastUpdate");
+    const status = document.getElementById("status");
+
+    function render() {
+      counter.textContent = data.clicks;
+      tableCounter.textContent = data.clicks;
+      lastUpdate.textContent = data.updatedAt
+        ? new Date(data.updatedAt).toLocaleString("ru-RU")
+        : "Изменений пока нет";
+    }
+
+    function save() {
+      data.updatedAt = new Date().toISOString();
+
+      try {
+        localStorage.setItem(KEY, JSON.stringify(data));
+        status.textContent = "✓ Данные сохранены";
+      } catch (error) {
+        status.textContent = "Ошибка сохранения";
+      }
+
+      render();
+    }
+
+    document.getElementById("clickButton").onclick = () => {
+      if (data.clicks >= Number.MAX_SAFE_INTEGER) return;
+      data.clicks++;
+      save();
+    };
+
+    document.getElementById("resetButton").onclick = () => {
+      if (confirm("Сбросить счётчик?")) {
+        data.clicks = 0;
+        save();
+      }
+    };
+
+    render();
+  </script>
+</body>
+</html>
