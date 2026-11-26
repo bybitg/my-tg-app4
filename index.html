@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="MR Ragnar — персональный криптопортфель">
+  <title>MR RAGNAR — Crypto Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand-mobile" href="#home" aria-label="MR Ragnar — главная">
+        <span class="brand-mark">MR</span><span class="brand-name">RAGNAR</span>
+      </a>
+      <nav class="nav-menu" aria-label="Главное меню">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Главная</span></button>
+        <button class="nav-item" data-page="wallet"><span class="nav-icon">▣</span><span>Кошелёк</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span><span>Аналитика</span></button>
+        <button class="nav-item" data-page="transactions"><span class="nav-icon">⇄</span><span>Транзакции</span></button>
+        <button class="nav-item" data-page="staking"><span class="nav-icon">◉</span><span>Стейкинг</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Настройки</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-chip"><span class="status-dot" id="connectionDot"></span><span id="connectionText">Подключение данных…</span></div>
+        <div class="sidebar-caption">MR RAGNAR <span>PERSONAL TERMINAL</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-menu-wrap">
+          <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню">☰</button>
+          <span class="mobile-brand">MR <b>RAGNAR</b></span>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="market-status"><span class="status-dot" id="topStatusDot"></span><span id="lastUpdated">Ожидание котировок</span></div>
+        <button class="icon-button" id="refreshButton" title="Обновить котировки" aria-label="Обновить котировки">↻</button>
+        <div class="avatar">MR</div>
+      </header>
+
+      <section class="brand-header" id="brandHeader">
+        <div class="brand-heading"><span class="brand-kicker">PERSONAL CRYPTO TERMINAL</span><h1>MR <span>RAGNAR</span></h1><p>YOUR CRYPTO PORTFOLIO</p></div>
+      </section>
+
+      <div class="page-view" id="pageView" aria-live="polite">
+        <section class="dashboard-layout" id="dashboardPage">
+          <div class="left-column">
+            <article class="panel balance-panel">
+              <div class="panel-heading"><span class="heading-icon">◈</span><div><p class="eyebrow">ТЕКУЩАЯ СТОИМОСТЬ</p><h2>Общий баланс</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+              <div class="balance-number" id="totalBalance">—</div>
+              <div class="balance-footer"><span class="balance-subtitle" id="assetCount">Загружаем список монет…</span><button class="text-button" data-page="settings">Управлять активами ↗</button></div><div class="cost-basis-line" id="costBasisSummary">Средняя цена покупки настраивается в разделе «Настройки».</div>
+            </article>
+
+            <article class="panel transactions-panel">
+              <div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">⇄</span><div><p class="eyebrow">АКТИВНОСТЬ</p><h2>Последние транзакции</h2></div></div><span class="soft-label">ЛОКАЛЬНЫЕ ЗАПИСИ</span></div>
+              <div class="transaction-empty" id="transactionEmpty"><div class="empty-symbol">⇄</div><h3>История пока пустая</h3><p>Добавление монет в список не является покупкой или продажей. Когда добавим учёт сделок, они будут отображаться здесь.</p><button class="secondary-button" data-page="settings">Настроить монеты</button></div>
+              <div class="transaction-list hidden" id="transactionList"></div>
+              <div class="panel-footnote">Список активов не подключён к биржевому аккаунту и не размещает ордера.</div>
+            </article>
+          </div>
+
+          <div class="right-column">
+            <article class="panel growth-panel">
+              <div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">⌁</span><div><p class="eyebrow">ИСТОРИЯ ВАШИХ ЗАПИСЕЙ</p><h2>График роста портфеля</h2></div></div><button class="secondary-button compact" id="snapshotButton">+ Зафиксировать баланс</button></div>
+              <div class="chart-summary"><span id="chartCurrentValue">Сумма портфеля: —</span><span class="chart-period">СОХРАНЯЕТСЯ В БРАУЗЕРЕ</span></div>
+              <div class="portfolio-chart" id="portfolioChart"><div class="chart-empty"><span>⌁</span><p>Зафиксируй стоимость портфеля, чтобы начать историю роста.</p></div></div>
+              <div class="chart-axis"><span>Старые записи</span><span>Новые записи</span></div>
+            </article>
+
+            <article class="panel coins-panel">
+              <div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">◉</span><div><p class="eyebrow">РЫНОЧНЫЕ ДАННЫЕ</p><h2>Ваши монеты</h2></div></div><button class="text-button" data-page="settings">Изменить список ↗</button></div>
+              <div class="coins-grid-head"><span>Монета</span><span>Цена</span><span>Количество</span><span>Стоимость</span><span>Доля</span><span>24 ч</span></div>
+              <div id="coinList" class="coin-list"><div class="loading-state">Получаем котировки из интернета…</div></div>
+              <div class="coins-footer"><span id="marketSource">Источник данных: CoinPaprika</span><span>Цены отображаются в USD</span></div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <template id="dashboardTemplate">
+        <section class="dashboard-layout" id="dashboardPage">
+          <div class="left-column">
+            <article class="panel balance-panel">
+              <div class="panel-heading"><span class="heading-icon">◈</span><div><p class="eyebrow">ТЕКУЩАЯ СТОИМОСТЬ</p><h2>Общий баланс</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+              <div class="balance-number" id="totalBalance">—</div>
+              <div class="balance-footer"><span class="balance-subtitle" id="assetCount"></span><button class="text-button" data-page="settings">Управлять активами ↗</button></div><div class="cost-basis-line" id="costBasisSummary">Средняя цена покупки настраивается в разделе «Настройки».</div>
+            </article>
+            <article class="panel transactions-panel">
+              <div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">⇄</span><div><p class="eyebrow">АКТИВНОСТЬ</p><h2>Последние транзакции</h2></div></div><span class="soft-label">ЛОКАЛЬНЫЕ ЗАПИСИ</span></div>
+              <div class="transaction-empty" id="transactionEmpty"><div class="empty-symbol">⇄</div><h3>История пока пустая</h3><p>Добавление монет в список не является покупкой или продажей. Когда добавим учёт сделок, они будут отображаться здесь.</p><button class="secondary-button" data-page="settings">Настроить монеты</button></div>
+              <div class="transaction-list hidden" id="transactionList"></div>
+              <div class="panel-footnote">Список активов не подключён к биржевому аккаунту и не размещает ордера.</div>
+            </article>
+          </div>
+          <div class="right-column">
+            <article class="panel growth-panel">
+              <div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">⌁</span><div><p class="eyebrow">ИСТОРИЯ ВАШИХ ЗАПИСЕЙ</p><h2>График роста портфеля</h2></div></div><button class="secondary-button compact" id="snapshotButton">+ Зафиксировать баланс</button></div>
+              <div class="chart-summary"><span id="chartCurrentValue">Текущая стоимость: —</span><span class="chart-period">СОХРАНЯЕТСЯ В БРАУЗЕРЕ</span></div>
+              <div class="portfolio-chart" id="portfolioChart"><div class="chart-empty"><span>⌁</span><p>Зафиксируй стоимость портфеля, чтобы начать историю роста.</p></div></div>
+              <div class="chart-axis"><span>Старые записи</span><span>Новые записи</span></div>
+            </article>
+            <article class="panel coins-panel">
+              <div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">◉</span><div><p class="eyebrow">РЫНОЧНЫЕ ДАННЫЕ</p><h2>Ваши монеты</h2></div></div><button class="text-button" data-page="settings">Изменить список ↗</button></div>
+              <div class="coins-grid-head"><span>Монета</span><span>Цена</span><span>Количество</span><span>Стоимость</span><span>Доля</span><span>24 ч</span></div>
+              <div id="coinList" class="coin-list"><div class="loading-state">Получаем котировки из интернета…</div></div>
+              <div class="coins-footer"><span id="marketSource">Источник данных: CoinPaprika</span><span>Цены отображаются в USD</span></div>
+            </article>
+          </div>
+        </section>
+      </template>
+
+      <footer class="app-footer"><span>MR RAGNAR · PERSONAL CRYPTO TERMINAL</span><span>Котировки справочные · не является биржей</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
