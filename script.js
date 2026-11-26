@@ -1,13 +1,555 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
-:root{--bg:#080909;--panel:#0c0d0e;--panel2:#111213;--line:rgba(229,178,66,.25);--line-soft:rgba(255,255,255,.09);--gold:#e8b94f;--gold2:#ffd777;--gold-dim:#8e6828;--text:#f5f4f0;--muted:#aaa9a3;--subtle:#777870;--green:#00d79b;--red:#ff4c62;--radius:16px;--shadow:0 16px 45px rgba(0,0,0,.25)}
-*{box-sizing:border-box}html{min-width:320px;background:var(--bg)}body{margin:0;color:var(--text);font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 78% 0%,rgba(123,83,20,.12),transparent 32%),radial-gradient(ellipse at 25% 60%,rgba(92,69,29,.07),transparent 35%),#080909;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.hidden{display:none!important}.app-shell{min-height:100vh;display:grid;grid-template-columns:205px minmax(0,1fr)}
-.sidebar{height:100vh;min-height:600px;position:sticky;top:0;display:flex;flex-direction:column;padding:24px 13px 16px;border-right:1px solid rgba(223,174,71,.23);background:linear-gradient(180deg,rgba(11,12,12,.98),rgba(6,7,7,.98));z-index:20}.brand-mobile{display:flex;align-items:center;gap:8px;margin:7px 9px 30px;text-decoration:none;color:var(--text)}.brand-mark{color:var(--gold2);font-family:Orbitron,sans-serif;font-size:21px;font-weight:800;letter-spacing:-2px}.brand-name{font-family:Orbitron,sans-serif;font-size:14px;letter-spacing:2px}.nav-menu{display:grid;gap:8px}.nav-item{display:flex;align-items:center;gap:13px;width:100%;min-height:48px;padding:0 14px;text-align:left;border:1px solid transparent;border-radius:10px;background:transparent;color:#b7b7b2;transition:all .18s ease;font-size:13px}.nav-item:hover{color:white;background:rgba(255,255,255,.04)}.nav-item.active{color:#17120a;background:linear-gradient(110deg,#ffe39b,#d79d2f);border-color:#ffdc82;box-shadow:0 0 22px rgba(224,171,55,.18);font-weight:700}.nav-icon{width:20px;flex:0 0 20px;text-align:center;color:var(--gold2);font-size:20px;line-height:1}.nav-item.active .nav-icon{color:#261a04}.sidebar-bottom{margin-top:auto}.connection-chip{display:flex;align-items:center;gap:8px;padding:11px 10px;border:1px solid var(--line-soft);border-radius:9px;color:var(--muted);font-size:10px;margin-bottom:22px}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8a8c89;flex:0 0 7px}.status-dot.good{background:var(--green);box-shadow:0 0 8px rgba(0,215,155,.55)}.status-dot.warn{background:var(--gold)}.sidebar-caption{font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:1.7px;color:var(--gold);padding:0 9px}.sidebar-caption span{display:block;margin-top:6px;font-family:Inter,sans-serif;color:#77776f;font-size:8px;letter-spacing:1.3px}
-.main-content{min-width:0;padding:0 25px 14px;position:relative;overflow:hidden}.main-content:before{content:"";pointer-events:none;position:absolute;z-index:0;inset:0;background:repeating-linear-gradient(130deg,transparent 0 110px,rgba(255,255,255,.012) 111px,transparent 113px 200px);opacity:.4}.main-content>*{position:relative;z-index:1}.topbar{height:58px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.055)}.topbar-spacer{flex:1}.market-status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px}.icon-button,.mobile-menu-button{width:33px;height:33px;border:1px solid var(--line);border-radius:9px;color:var(--gold2);background:rgba(255,255,255,.025);font-size:20px}.icon-button:hover{background:rgba(231,183,77,.12)}.avatar{height:32px;width:32px;display:grid;place-items:center;border:1px solid var(--gold-dim);border-radius:50%;background:radial-gradient(circle at 30% 20%,#5c4823,#171410 70%);color:var(--gold2);font-family:Orbitron,sans-serif;font-size:9px;font-weight:800}.mobile-menu-wrap{display:none}.brand-header{display:flex;justify-content:flex-end;align-items:center;min-height:105px;padding:6px 3% 9px}.brand-heading{text-align:center;min-width:285px}.brand-kicker{font-size:8px;letter-spacing:4px;color:#a9a397}.brand-heading h1{margin:3px 0 0;font-family:Orbitron,sans-serif;font-size:clamp(25px,2.4vw,38px);letter-spacing:5px;line-height:1.05;color:#e5e0d4;text-shadow:0 0 16px rgba(231,181,70,.18)}.brand-heading h1 span{color:var(--gold2)}.brand-heading p{margin:7px 0 0;padding-top:7px;border-top:1px solid var(--gold-dim);display:inline-block;min-width:240px;font-size:9px;letter-spacing:3px;color:#d3b56e}.dashboard-layout{display:grid;grid-template-columns:minmax(320px,.77fr) minmax(480px,1.4fr);gap:16px;align-items:stretch}.left-column,.right-column{display:flex;flex-direction:column;gap:16px;min-width:0}.panel{min-width:0;border:1px solid rgba(230,180,65,.34);border-radius:var(--radius);background:linear-gradient(145deg,rgba(19,19,18,.96),rgba(8,9,9,.98) 70%);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.018);position:relative;overflow:hidden}.panel:after{content:"";position:absolute;pointer-events:none;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,221,140,.65),transparent)}.balance-panel{padding:19px 20px 18px;min-height:182px}.panel-heading{display:flex;align-items:center;gap:11px}.panel-heading-row{justify-content:space-between;gap:12px}.heading-title{display:flex;align-items:center;gap:11px;min-width:0}.heading-icon{font-size:22px;line-height:1;color:var(--gold2);text-shadow:0 0 15px rgba(237,184,77,.25);flex:0 0 auto}.eyebrow{margin:0 0 4px;font-size:8px;letter-spacing:1.8px;color:#8f8d83}.panel h2{font-size:16px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.25px}.live-pill{margin-left:auto;display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid rgba(0,215,155,.22);border-radius:20px;color:#70e8c0;font-size:8px;letter-spacing:1px}.live-pill i{width:5px;height:5px;border-radius:50%;background:var(--green)}.balance-number{font-size:clamp(27px,3vw,43px);font-weight:800;letter-spacing:-1.9px;margin:20px 0 10px;line-height:1;overflow-wrap:anywhere}.balance-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.cost-basis-line{font-size:9px;color:#9c998d;margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.06);line-height:1.5}.balance-subtitle{color:var(--muted);font-size:11px}.text-button{padding:4px 0;color:var(--gold2);background:transparent;border:0;font-size:10px;white-space:nowrap}.text-button:hover{text-decoration:underline}.transactions-panel{flex:1;min-height:335px;padding:18px 19px 14px;display:flex;flex-direction:column}.soft-label{color:#88867d;font-size:8px;letter-spacing:1px;text-align:right}.transaction-empty{margin:auto 0;display:flex;flex-direction:column;align-items:flex-start;padding:28px 5px 25px}.empty-symbol{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold2);font-size:22px;background:rgba(233,184,75,.05)}.transaction-empty h3{font-size:13px;font-weight:600;margin:14px 0 7px}.transaction-empty p{font-size:11px;line-height:1.7;color:var(--muted);max-width:350px;margin:0 0 15px}.secondary-button{background:rgba(227,177,69,.06);border:1px solid rgba(231,183,77,.36);border-radius:8px;padding:10px 13px;color:var(--gold2);font-size:10px;white-space:nowrap}.secondary-button:hover{background:rgba(227,177,69,.13)}.secondary-button.compact{padding:8px 10px;font-size:9px}.panel-footnote{font-size:9px;line-height:1.5;color:#73736c;padding-top:13px;border-top:1px solid rgba(255,255,255,.07);margin-top:auto}.growth-panel{padding:18px 19px 13px;min-height:246px}.chart-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0 4px;color:#c5c1b5;font-size:10px}.chart-period{color:#74736b;font-size:8px;letter-spacing:.8px;text-align:right}.portfolio-chart{height:133px;position:relative;overflow:hidden;border-radius:8px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(255,255,255,.055) 32px),repeating-linear-gradient(to right,transparent 0,transparent 18%,rgba(255,255,255,.04) calc(18% + 1px),transparent calc(18% + 2px))}.portfolio-chart svg{width:100%;height:100%;display:block;overflow:visible}.chart-empty{height:100%;display:flex;align-items:center;justify-content:center;gap:13px;color:#8a887e;padding:15px}.chart-empty span{font-size:28px;color:var(--gold)}.chart-empty p{max-width:280px;font-size:10px;line-height:1.6}.chart-axis{display:flex;justify-content:space-between;font-size:8px;color:#77766f;padding-top:8px}.coins-panel{padding:18px 18px 12px;flex:1;min-height:280px}.coins-grid-head,.coin-row{display:grid;grid-template-columns:minmax(100px,1.4fr) minmax(80px,.9fr) minmax(82px,.95fr) minmax(85px,.95fr) minmax(42px,.55fr) minmax(65px,.62fr);align-items:center;gap:10px}.coins-grid-head{padding:16px 0 10px;margin-top:8px;border-bottom:1px solid rgba(255,255,255,.1);font-size:9px;color:#96958d}.coin-list{min-width:0}.coin-row{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:10px;min-width:0}.coin-row:last-child{border-bottom:0}.coin-identity{display:flex;align-items:center;gap:8px;min-width:0}.coin-icon{width:29px;height:29px;display:grid;place-items:center;flex:0 0 29px;border-radius:50%;border:1px solid rgba(255,255,255,.14);color:var(--gold2);font-size:10px;font-weight:800;background:linear-gradient(145deg,#29251b,#0d0d0d)}.coin-name-block{min-width:0}.coin-name{font-size:10px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.coin-symbol{margin-top:2px;font-size:8px;color:#939187}.coin-price,.coin-value{font-variant-numeric:tabular-nums;white-space:nowrap}.coin-price{color:#e6e4dd;font-weight:500}.coin-quantity{width:100%;min-width:0;max-width:90px;padding:7px 6px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:white;font-size:10px;font-variant-numeric:tabular-nums}.coin-quantity:focus{border-color:var(--gold)}.coin-value{color:#d0cec7}.coin-share{color:#b5b1a6;font-size:9px}.change-pill{display:inline-flex;justify-content:flex-end;white-space:nowrap;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.neutral{color:#bbb8ae!important}.sparkline{width:100%;height:27px;display:block;min-width:45px}.coins-footer{display:flex;justify-content:space-between;gap:10px;margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);font-size:8px;color:#77766f}.loading-state,.empty-list{padding:30px 10px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}.app-footer{display:flex;justify-content:space-between;gap:12px;padding:21px 2px 3px;color:#696961;font-size:8px;letter-spacing:.3px}
-/* Secondary pages */
-.subpage{max-width:1100px;margin:0 auto}.subpage-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 21px}.subpage-heading h2{margin:0;font-size:25px;letter-spacing:-.7px}.subpage-heading p{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.page-kicker{font-size:8px;letter-spacing:2px;color:var(--gold2);margin-bottom:8px}.settings-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.8fr);gap:16px}.settings-panel{padding:20px}.settings-panel h3{margin:0 0 8px;font-size:15px}.settings-panel .muted-copy{font-size:10px;line-height:1.7;color:var(--muted);margin:0 0 18px}.search-box{display:flex;gap:8px}.search-input{min-width:0;flex:1;padding:12px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#090a0a;color:white;font-size:11px}.search-input::placeholder{color:#77766d}.catalog-results{display:grid;gap:6px;margin-top:12px;max-height:390px;overflow:auto}.catalog-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(255,255,255,.02)}.catalog-row:hover{border-color:rgba(231,183,77,.28)}.catalog-name{font-size:11px;font-weight:600}.catalog-code{font-size:9px;color:var(--muted);margin-top:3px}.catalog-price{font-size:10px;white-space:nowrap;color:#d7d3c8}.add-coin-button,.remove-coin-button{padding:7px 9px;border-radius:7px;font-size:9px;border:1px solid rgba(231,183,77,.3);background:rgba(231,183,77,.07);color:var(--gold2)}.add-coin-button:disabled{opacity:.4;cursor:default}.remove-coin-button{color:#ff909b;border-color:rgba(255,76,98,.22);background:rgba(255,76,98,.06)}.managed-coin-list{display:grid;gap:8px}.managed-coin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border-radius:9px;border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.02)}.managed-left{display:flex;gap:10px;align-items:center;min-width:0;flex:1}.managed-coin-name{font-size:11px;font-weight:600}.managed-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}.avg-input-wrap{display:flex;align-items:center;gap:5px;color:#8f8d83;font-size:8px;white-space:nowrap}.avg-price-input{width:82px;padding:7px 6px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:#090a0a;color:white;font-size:10px}.avg-price-input:focus{border-color:var(--gold)}.managed-coin-meta{font-size:9px;color:var(--muted);margin-top:4px}.settings-note{margin-top:14px;padding:12px;border-radius:9px;border:1px solid rgba(231,183,77,.14);background:rgba(231,183,77,.035);font-size:9px;line-height:1.65;color:#b5b0a2}.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}.stat-card{padding:18px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(140deg,#141412,#090909)}.stat-card span{color:var(--muted);font-size:10px}.stat-card strong{display:block;margin-top:10px;font-size:clamp(20px,3vw,30px);overflow-wrap:anywhere}.page-panel{padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(140deg,#141412,#090909)}.allocation-list{display:grid;gap:15px;margin-top:20px}.allocation-item{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,2.3fr) 70px;gap:13px;align-items:center;font-size:10px}.allocation-bar{height:7px;border-radius:10px;background:#23221e;overflow:hidden}.allocation-fill{height:100%;background:linear-gradient(90deg,#9c712b,#ffda7a);border-radius:10px}.profile-list{display:grid;gap:12px;margin-top:18px}.profile-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:11px}.profile-row span{color:var(--muted)}
-.toast{position:fixed;z-index:50;bottom:20px;left:50%;transform:translate(-50%,20px);max-width:calc(100vw - 32px);padding:12px 16px;border:1px solid var(--line);border-radius:9px;background:#15140f;box-shadow:0 12px 35px rgba(0,0,0,.5);color:#fff0c8;font-size:11px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media (min-width:1550px){.app-shell{grid-template-columns:220px minmax(0,1fr)}.main-content{padding-left:30px;padding-right:30px}.dashboard-layout{grid-template-columns:minmax(350px,.78fr) minmax(600px,1.4fr);gap:18px}.left-column,.right-column{gap:18px}.balance-panel{min-height:195px}.transactions-panel{min-height:390px}.growth-panel{min-height:260px}.coin-row{padding:15px 0}}
-@media (max-width:1250px){.app-shell{grid-template-columns:180px minmax(0,1fr)}.main-content{padding:0 16px 12px}.dashboard-layout{grid-template-columns:minmax(280px,.74fr) minmax(410px,1.25fr);gap:12px}.left-column,.right-column{gap:12px}.coins-panel{padding:15px 13px 11px}.coins-grid-head,.coin-row{gap:7px;grid-template-columns:minmax(90px,1.25fr) minmax(70px,.85fr) minmax(70px,.85fr) minmax(72px,.9fr) minmax(35px,.45fr) minmax(58px,.58fr)}.coin-icon{width:25px;height:25px;flex-basis:25px}.coin-name{font-size:9px}.coin-price,.coin-value,.change-pill{font-size:9px}.balance-panel{padding:17px}.balance-number{font-size:clamp(26px,3vw,36px)}.brand-header{min-height:88px}.brand-heading{min-width:245px}}
-@media (max-width:950px){.app-shell{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;bottom:0;width:235px;height:100dvh;min-height:0;transform:translateX(-105%);transition:transform .23s ease;box-shadow:20px 0 45px rgba(0,0,0,.5)}.sidebar.open{transform:translateX(0)}.main-content{padding:0 18px 12px}.mobile-menu-wrap{display:flex;align-items:center;gap:10px}.mobile-menu-button{display:grid;place-items:center;font-size:16px}.mobile-brand{font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:1.4px;color:#d6d2c6}.mobile-brand b{color:var(--gold2)}.topbar{height:57px}.brand-header{min-height:84px;padding:8px 0}.brand-heading{min-width:0;width:100%}.brand-heading h1{font-size:25px}.brand-kicker{letter-spacing:2.5px}.brand-heading p{font-size:8px;letter-spacing:2px}.dashboard-layout{grid-template-columns:1fr}.left-column{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch}.balance-panel{min-height:220px}.transactions-panel{min-height:220px}.right-column{display:flex}.growth-panel{min-height:230px}.coins-panel{min-height:250px}.settings-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.main-content{padding:0 11px 10px}.topbar{gap:8px}.market-status{font-size:9px;max-width:118px}.market-status span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avatar{display:none}.brand-header{min-height:72px}.brand-heading h1{font-size:22px;letter-spacing:3px}.brand-heading p{margin-top:5px;padding-top:5px;min-width:0}.brand-kicker{font-size:7px}.dashboard-layout{gap:11px}.left-column,.right-column{gap:11px;display:flex}.balance-panel{min-height:0;padding:16px}.panel h2{font-size:14px}.balance-number{font-size:32px;letter-spacing:-1.2px;margin:18px 0 11px}.balance-footer{align-items:flex-start}.balance-subtitle{font-size:10px}.transactions-panel{min-height:0;padding:16px}.transaction-empty{padding:22px 3px}.transaction-empty p{font-size:10px}.soft-label{display:none}.growth-panel{padding:16px 13px 12px;min-height:230px}.growth-panel .panel-heading-row{align-items:flex-start}.growth-panel .heading-title{gap:8px}.growth-panel h2{font-size:13px}.secondary-button.compact{padding:8px 9px;font-size:8px;white-space:normal;max-width:125px}.chart-summary{font-size:9px}.chart-period{font-size:7px}.portfolio-chart{height:132px}.coins-panel{padding:16px 12px 11px}.coins-panel .panel-heading-row{align-items:flex-start}.coins-panel .panel h2{font-size:14px}.coins-grid-head{display:none}.coin-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0}.coin-identity{grid-column:1;grid-row:1}.coin-price{grid-column:2;grid-row:1;text-align:right;font-size:11px}.coin-price:before{content:'Цена ';color:#77766f;font-size:8px;font-weight:400}.coin-quantity-wrap{grid-column:1;grid-row:2;display:flex;align-items:center;gap:7px;font-size:8px;color:#77766f}.coin-quantity{max-width:96px;padding:6px;font-size:10px}.coin-value-wrap{grid-column:2;grid-row:2;text-align:right;display:flex;flex-direction:column;gap:4px;font-size:8px;color:#77766f}.coin-value{font-size:10px;color:#d0cec7}.coin-share{grid-column:1;grid-row:3;font-size:9px}.coin-spark-wrap{grid-column:2;grid-row:3;display:flex;align-items:center;gap:8px;justify-content:flex-end}.sparkline{width:76px;height:24px}.change-pill{font-size:9px}.coins-footer{font-size:7px;flex-wrap:wrap}.settings-grid{grid-template-columns:1fr}.subpage-heading{align-items:flex-start;flex-direction:column}.subpage-heading h2{font-size:22px}.settings-panel{padding:15px}.catalog-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.catalog-price{grid-column:1;grid-row:2}.catalog-row .add-coin-button{grid-column:2;grid-row:1 / span 2}.stats-grid{grid-template-columns:1fr;gap:9px}.stat-card{padding:14px}.stat-card strong{font-size:24px}.allocation-item{grid-template-columns:80px minmax(50px,1fr) 53px;gap:8px}.app-footer{flex-direction:column;gap:6px;line-height:1.5}.chart-axis{font-size:7px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+'use strict';
+
+const API = 'https://api.coinpaprika.com/v1';
+const STORAGE_KEY = 'mr_ragnar_terminal_v1';
+const REFRESH_INTERVAL = 60_000;
+const SPARKLINE_INTERVAL = 5 * 60_000;
+const DEFAULT_COINS = ['btc-bitcoin', 'eth-ethereum', 'sol-solana', 'usdt-tether'];
+const FALLBACK_NAMES = {
+  'btc-bitcoin': {name: 'Bitcoin', symbol: 'BTC'},
+  'eth-ethereum': {name: 'Ethereum', symbol: 'ETH'},
+  'sol-solana': {name: 'Solana', symbol: 'SOL'},
+  'usdt-tether': {name: 'Tether', symbol: 'USDT'}
+};
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+function loadState() {
+  const initial = {selectedCoins: DEFAULT_COINS, quantities: {}, avgPrices: {}, activePage: 'home', snapshots: []};
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (!saved || typeof saved !== 'object') return initial;
+    return {
+      selectedCoins: Array.isArray(saved.selectedCoins) ? [...new Set(saved.selectedCoins)].slice(0, 30) : initial.selectedCoins,
+      quantities: saved.quantities && typeof saved.quantities === 'object' ? saved.quantities : {},
+      avgPrices: saved.avgPrices && typeof saved.avgPrices === 'object' ? saved.avgPrices : {},
+      activePage: ['home','wallet','analytics','transactions','staking','settings','profile'].includes(saved.activePage) ? saved.activePage : 'home',
+      snapshots: Array.isArray(saved.snapshots) ? saved.snapshots.filter(x => Number.isFinite(x.value) && typeof x.date === 'string').slice(-100) : []
+    };
+  } catch (error) {
+    console.warn('Не удалось прочитать локальные настройки', error);
+    return initial;
+  }
+}
+
+const state = {
+  ...loadState(),
+  catalog: [],
+  catalogMap: new Map(),
+  market: new Map(),
+  sparklines: new Map(),
+  loadingCatalog: false,
+  catalogError: false,
+  lastUpdated: null,
+  refreshBusy: false,
+  sparkBusy: false,
+  pageInitialized: false,
+  toastTimer: null
+};
+
+const STATIC_PAGES = {
+  staking: {title: 'Стейкинг', subtitle: 'Раздел подготовлен под будущий учёт стейкинга. Сейчас сайт не подключён к кошелькам и не размещает средства.'},
+  transactions: {title: 'Транзакции', subtitle: 'Здесь будет история покупок и продаж. Пока в этой версии список активов и их количество можно настраивать вручную; это не история реальных биржевых операций.'},
+  profile: {title: 'Профиль', subtitle: 'Локальный профиль терминала MR Ragnar. Настройки на этом этапе сохраняются только в текущем браузере.'}
+};
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      selectedCoins: state.selectedCoins,
+      quantities: state.quantities,
+      avgPrices: state.avgPrices,
+      activePage: state.activePage,
+      snapshots: state.snapshots.slice(-100)
+    }));
+  } catch (error) {
+    showToast('Браузер не разрешил сохранить настройки. Проверьте настройки приватности.');
+    console.error('Ошибка сохранения', error);
+  }
+}
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function num(value) { const n = Number(value); return Number.isFinite(n) ? n : null; }
+function marketItem(id) { return state.market.get(id) || state.catalogMap.get(id) || {id, ...(FALLBACK_NAMES[id] || {name: id, symbol: id.split('-')[0]})}; }
+function quote(item) { return item?.quotes?.USD || item?.quotes?.usd || {}; }
+function priceOf(item) { return num(quote(item).price); }
+function changeOf(item) { return num(quote(item).percent_change_24h); }
+function quantityOf(id) { const q = num(state.quantities[id]); return q !== null && q >= 0 ? q : 0; }
+function averagePriceOf(id) { const p = num(state.avgPrices[id]); return p !== null && p > 0 ? p : null; }
+function assetValue(id) { const p = priceOf(marketItem(id)); return p === null ? 0 : p * quantityOf(id); }
+function portfolioTotal() { return state.selectedCoins.reduce((sum, id) => sum + assetValue(id), 0); }
+function totalCount() { return state.selectedCoins.length; }
+function fmtMoney(value, maxFraction = 2) {
+  if (!Number.isFinite(value)) return '—';
+  return new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:maxFraction, minimumFractionDigits:2}).format(value);
+}
+function fmtPrice(value) {
+  if (value === null || !Number.isFinite(value)) return '—';
+  const maximumFractionDigits = value >= 1000 ? 2 : value >= 1 ? 4 : value >= 0.01 ? 5 : 8;
+  return new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits,minimumFractionDigits:2}).format(value);
+}
+function fmtQuantity(value) {
+  if (!Number.isFinite(value)) return '';
+  return new Intl.NumberFormat('en-US',{maximumFractionDigits:8}).format(value);
+}
+function fmtPercent(value) {
+  if (value === null || !Number.isFinite(value)) return '—';
+  return `${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
+}
+function shortDate(iso) { try { return new Date(iso).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); } catch { return iso; } }
+
+function showToast(message) {
+  const toast = $('#toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+function setConnection(connected, message) {
+  $('#connectionDot')?.classList.toggle('good', connected);
+  $('#connectionDot')?.classList.toggle('warn', !connected);
+  $('#topStatusDot')?.classList.toggle('good', connected);
+  $('#topStatusDot')?.classList.toggle('warn', !connected);
+  if ($('#connectionText')) $('#connectionText').textContent = message;
+  if ($('#lastUpdated')) $('#lastUpdated').textContent = state.lastUpdated ? `Обновлено ${shortDate(state.lastUpdated)}` : (connected ? 'Данные подключены' : 'Нет соединения');
+}
+
+async function getJSON(url, timeoutMs = 16000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {signal: controller.signal, cache:'no-store', headers:{'Accept':'application/json'}});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadCatalog(force = false) {
+  if (state.loadingCatalog) return;
+  if (state.catalog.length && !force) return;
+  state.loadingCatalog = true;
+  state.catalogError = false;
+  try {
+    const rows = await getJSON(`${API}/tickers?quotes=USD`);
+    if (!Array.isArray(rows)) throw new Error('Неверный формат каталога');
+    state.catalog = rows.filter(item => item && typeof item.id === 'string' && typeof item.name === 'string' && typeof item.symbol === 'string');
+    state.catalogMap = new Map(state.catalog.map(item => [item.id,item]));
+    for (const item of state.catalog) state.market.set(item.id, item);
+    state.catalogError = false;
+    state.selectedCoins = state.selectedCoins.filter(id => id.length <= 100);
+    state.pageInitialized = true;
+    renderActivePage();
+  } catch (error) {
+    console.warn('Каталог CoinPaprika недоступен', error);
+    state.catalogError = true;
+    setConnection(false, 'Ошибка API');
+    renderActivePage();
+    showToast('Не удалось загрузить каталог криптовалют. Проверь интернет и попробуй обновить страницу.');
+  } finally {
+    state.loadingCatalog = false;
+  }
+}
+
+async function refreshMarketData({silent = true} = {}) {
+  if (state.refreshBusy) return;
+  state.refreshBusy = true;
+  try {
+    const ids = [...state.selectedCoins];
+    if (!ids.length) {
+      state.lastUpdated = new Date().toISOString();
+      setConnection(true, 'Нет выбранных монет');
+      renderActivePage();
+      return;
+    }
+    const results = await Promise.allSettled(ids.map(id => getJSON(`${API}/tickers/${encodeURIComponent(id)}?quotes=USD`, 12000)));
+    let successCount = 0;
+    results.forEach((result, index) => {
+      if (result.status === 'fulfilled' && result.value && result.value.id) {
+        state.market.set(ids[index], result.value);
+        state.catalogMap.set(ids[index], result.value);
+        successCount++;
+      }
+    });
+    if (successCount > 0) {
+      state.lastUpdated = new Date().toISOString();
+      setConnection(true, 'Котировки подключены');
+      if (state.activePage === 'settings') updateSettingsPriceLabels();
+      else if (['home','wallet','analytics','profile'].includes(state.activePage)) renderActivePage();
+      if (!silent && successCount < ids.length) showToast('Обновились не все монеты. Остальные данные будут повторно запрошены автоматически.');
+    } else {
+      setConnection(false, 'Ошибка обновления');
+      if (!silent) showToast('Не удалось обновить котировки. Сохранились последние загруженные значения.');
+    }
+  } catch (error) {
+    console.error('Ошибка обновления рынка', error);
+    setConnection(false, 'Нет соединения');
+    if (!silent) showToast('Не удалось получить котировки. Попробуй позже.');
+  } finally {
+    state.refreshBusy = false;
+  }
+}
+
+async function loadSparkline(id, force = false) {
+  const cached = state.sparklines.get(id);
+  if (!force && cached && Date.now() - cached.loadedAt < SPARKLINE_INTERVAL) return;
+  try {
+    const start = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const url = `${API}/tickers/${encodeURIComponent(id)}/historical?start=${encodeURIComponent(start)}&interval=1h&quote=usd`;
+    const rows = await getJSON(url, 16000);
+    if (Array.isArray(rows)) {
+      const values = rows.map(row => num(row.price)).filter(value => value !== null && value > 0);
+      if (values.length >= 2) state.sparklines.set(id, {values, loadedAt:Date.now()});
+      else state.sparklines.set(id, {values:[], loadedAt:Date.now()});
+      if (state.activePage === 'home' || state.activePage === 'wallet') renderActivePage();
+    } else {
+      state.sparklines.set(id, {values:[],loadedAt:Date.now()});
+    }
+  } catch (error) {
+    console.warn(`Мини-график недоступен для ${id}`, error);
+    state.sparklines.set(id, {values:[],loadedAt:Date.now()});
+  }
+}
+
+async function refreshSparklines(force = false) {
+  if (state.sparkBusy) return;
+  state.sparkBusy = true;
+  try {
+    // Small batches keep the free public API requests modest.
+    const ids = [...state.selectedCoins];
+    for (let i = 0; i < ids.length; i += 4) {
+      await Promise.all(ids.slice(i, i + 4).map(id => loadSparkline(id, force)));
+    }
+  } finally {
+    state.sparkBusy = false;
+  }
+}
+
+function sparklineSVG(id, width = 100, height = 30) {
+  const values = state.sparklines.get(id)?.values || [];
+  if (values.length < 2) return `<span class="muted-copy">—</span>`;
+  const min = Math.min(...values), max = Math.max(...values), range = max - min || 1;
+  const pad = 2;
+  const points = values.map((v, i) => {
+    const x = pad + (i / (values.length - 1)) * (width - pad * 2);
+    const y = height - pad - ((v - min) / range) * (height - pad * 2);
+    return `${x.toFixed(2)},${y.toFixed(2)}`;
+  }).join(' ');
+  const rising = values[values.length - 1] >= values[0];
+  const color = rising ? '#00d79b' : '#ff4c62';
+  const gradientId = `fill-${id.replace(/[^a-zA-Z0-9_-]/g,'')}`;
+  const firstPoint = points.split(' ')[0].split(',');
+  const lastPoint = points.split(' ').at(-1).split(',');
+  const polygonPoints = `${firstPoint[0]},${height} ${points} ${lastPoint[0]},${height}`;
+  return `<svg class="sparkline" viewBox="0 0 ${width} ${height}" role="img" aria-label="Динамика за 24 часа"><defs><linearGradient id="${gradientId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".28"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="${polygonPoints}" fill="url(#${gradientId})"/><polyline points="${points}" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+function renderCoinRow(id, total = portfolioTotal()) {
+  const item = marketItem(id);
+  const price = priceOf(item);
+  const change = changeOf(item);
+  const qty = quantityOf(id);
+  const value = price === null ? null : qty * price;
+  const share = total > 0 && value !== null ? value / total * 100 : 0;
+  const changeClass = change === null ? 'neutral' : change > 0 ? 'positive' : change < 0 ? 'negative' : 'neutral';
+  const symbol = String(item.symbol || FALLBACK_NAMES[id]?.symbol || id.split('-')[0]).toUpperCase();
+  const name = item.name || FALLBACK_NAMES[id]?.name || id;
+  const initial = [...name][0]?.toUpperCase() || '₿';
+  const icon = item.logo ? `<img src="${esc(item.logo)}" alt="" loading="lazy" onerror="this.remove()">` : esc(initial);
+  return `<div class="coin-row" data-coin-id="${esc(id)}">
+    <div class="coin-identity"><span class="coin-icon">${icon}</span><div class="coin-name-block"><div class="coin-name">${esc(name)}</div><div class="coin-symbol">${esc(symbol)}</div></div></div>
+    <div class="coin-price">${price === null ? 'Загрузка…' : esc(fmtPrice(price))}</div>
+    <label class="coin-quantity-wrap"><span>Кол-во</span><input class="coin-quantity" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" aria-label="Количество ${esc(symbol)}" data-quantity="${esc(id)}" value="${qty ? esc(String(state.quantities[id])) : ''}" placeholder="0"></label>
+    <div class="coin-value-wrap"><span>Стоимость</span><strong class="coin-value">${value === null ? '—' : esc(fmtMoney(value))}</strong></div>
+    <div class="coin-share">${share.toFixed(1)}%</div>
+    <div class="coin-spark-wrap">${sparklineSVG(id,100,28)}<span class="change-pill ${changeClass}">${esc(fmtPercent(change))}</span></div>
+  </div>`;
+}
+
+function renderDashboard() {
+  const total = portfolioTotal();
+  $('#totalBalance').textContent = fmtMoney(total);
+  $('#assetCount').textContent = `${totalCount()} актив${totalCount() % 10 === 1 && totalCount() % 100 !== 11 ? 'ен' : 'ов'} в списке · количество задаётся вручную`;
+  const withQty = state.selectedCoins.filter(id => quantityOf(id) > 0);
+  const withAvg = withQty.filter(id => averagePriceOf(id) !== null && priceOf(marketItem(id)) !== null);
+  const costBasis = withAvg.reduce((sum, id) => sum + quantityOf(id) * averagePriceOf(id), 0);
+  const pnl = withAvg.reduce((sum, id) => sum + quantityOf(id) * (priceOf(marketItem(id)) - averagePriceOf(id)), 0);
+  const costLabel = $('#costBasisSummary');
+  if (costLabel) {
+    if (!withQty.length || !withAvg.length) {
+      costLabel.textContent = 'Укажи среднюю цену покупки в настройках — тогда появятся вложенная сумма и прибыль/убыток.';
+    } else {
+      const sign = pnl > 0 ? '+' : '';
+      const coverage = withAvg.length < withQty.length ? ` · учтено ${withAvg.length} из ${withQty.length} монет` : '';
+      costLabel.innerHTML = `Вложено: <strong>${esc(fmtMoney(costBasis))}</strong> · результат: <strong class="${pnl > 0 ? 'positive' : pnl < 0 ? 'negative' : 'neutral'}">${esc(sign + fmtMoney(pnl))}</strong>${esc(coverage)}`;
+    }
+  }
+  $('#chartCurrentValue').textContent = `Текущая стоимость: ${fmtMoney(total)}`;
+  $('#coinList').innerHTML = state.selectedCoins.length
+    ? state.selectedCoins.map(id => renderCoinRow(id,total)).join('')
+    : `<div class="empty-list">Список пуст. Открой настройки и добавь монеты.</div>`;
+  renderPortfolioChart();
+  if (state.lastUpdated) $('#lastUpdated').textContent = `Обновлено ${shortDate(state.lastUpdated)}`;
+}
+
+function renderPortfolioChart() {
+  const holder = $('#portfolioChart');
+  if (!holder) return;
+  const entries = state.snapshots.slice(-35);
+  if (entries.length < 2) {
+    const message = entries.length === 1 ? `Сохранена одна запись: ${fmtMoney(entries[0].value)}. Добавь ещё одну позже, чтобы увидеть линию роста.` : 'Зафиксируй стоимость портфеля, чтобы начать историю роста.';
+    holder.innerHTML = `<div class="chart-empty"><span>⌁</span><p>${esc(message)}</p></div>`;
+    return;
+  }
+  const values = entries.map(entry => entry.value);
+  let min = Math.min(...values), max = Math.max(...values);
+  if (min === max) { min *= .98; max *= 1.02; }
+  const width = 700, height = 140, padX = 8, padY = 10;
+  const points = values.map((value,index) => {
+    const x = padX + index / (values.length - 1) * (width - padX * 2);
+    const y = height - padY - ((value - min) / (max - min)) * (height - padY * 2);
+    return `${x.toFixed(2)},${y.toFixed(2)}`;
+  }).join(' ');
+  const startPoint = points.split(' ')[0].split(',');
+  const endPoint = points.split(' ').at(-1).split(',');
+  const rising = values.at(-1) >= values[0];
+  const color = rising ? '#e8b94f' : '#ff4c62';
+  const polygon = `${startPoint[0]},${height} ${points} ${endPoint[0]},${height}`;
+  holder.innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="История записанной стоимости портфеля"><defs><linearGradient id="portfolioFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".3"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="${polygon}" fill="url(#portfolioFill)"/><polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${endPoint[0]}" cy="${endPoint[1]}" r="4" fill="${color}"/></svg>`;
+}
+
+function updateSettingsPriceLabels() {
+  for (const id of state.selectedCoins) {
+    const item = marketItem(id);
+    const meta = document.querySelector(`[data-managed-meta="${CSS.escape(id)}"]`);
+    if (meta) meta.textContent = `${String(item.symbol || id.split('-')[0]).toUpperCase()} · ${priceOf(item) === null ? 'цена загружается' : fmtPrice(priceOf(item))}`;
+  }
+}
+
+function renderSettings() {
+  const current = $('#managedCoinList');
+  if (!current) return;
+  current.innerHTML = state.selectedCoins.length ? state.selectedCoins.map(id => {
+    const item = marketItem(id);
+    return `<div class="managed-coin"><div class="managed-left"><span class="coin-icon">${esc([...(item.name || id)][0]?.toUpperCase() || '₿')}</span><div><div class="managed-coin-name">${esc(item.name || id)}</div><div class="managed-coin-meta" data-managed-meta="${esc(id)}">${esc(String(item.symbol || id.split('-')[0]).toUpperCase())} · ${priceOf(item) === null ? 'цена загружается' : esc(fmtPrice(priceOf(item)))}</div></div></div><div class="managed-controls"><label class="avg-input-wrap">Средняя покупка, $ <input class="avg-price-input" type="number" min="0" step="any" inputmode="decimal" aria-label="Средняя цена покупки ${esc(String(item.symbol || id))}" data-average="${esc(id)}" value="${averagePriceOf(id) === null ? '' : esc(String(state.avgPrices[id]))}" placeholder="не задана"></label><button class="remove-coin-button" data-remove-coin="${esc(id)}">Убрать</button></div></div>`;
+  }).join('') : '<div class="empty-list">Пока не добавлено ни одной монеты.</div>';
+  renderCatalogResults($('#coinSearch')?.value || '');
+}
+
+function renderCatalogResults(query = '') {
+  const results = $('#catalogResults');
+  if (!results) return;
+  const normalized = query.trim().toLowerCase();
+  if (state.loadingCatalog) {
+    results.innerHTML = '<div class="loading-state">Загружаем каталог монет…</div>';
+    return;
+  }
+  if (!state.catalog.length) {
+    results.innerHTML = `<div class="loading-state">${state.catalogError ? 'Каталог не загрузился. Нажми «Повторить загрузку» или обнови страницу.' : 'Введите название монеты для поиска.'}</div>`;
+    return;
+  }
+  if (normalized.length < 1) {
+    results.innerHTML = '<div class="loading-state">Начни вводить название или тикер: Bitcoin, BTC, Ethereum…</div>';
+    return;
+  }
+  const matches = state.catalog.filter(item => `${item.name} ${item.symbol} ${item.id}`.toLowerCase().includes(normalized)).slice(0,12);
+  if (!matches.length) {
+    results.innerHTML = '<div class="loading-state">Ничего не найдено. Попробуй другое название или тикер.</div>';
+    return;
+  }
+  results.innerHTML = matches.map(item => {
+    const added = state.selectedCoins.includes(item.id);
+    return `<div class="catalog-row"><div><div class="catalog-name">${esc(item.name)}</div><div class="catalog-code">${esc(String(item.symbol).toUpperCase())} · ${esc(item.id)}</div></div><div class="catalog-price">${priceOf(item) === null ? '—' : esc(fmtPrice(priceOf(item)))}</div><button class="add-coin-button" data-add-coin="${esc(item.id)}" ${added || state.selectedCoins.length >= 30 ? 'disabled' : ''}>${added ? 'Добавлена' : 'Добавить'}</button></div>`;
+  }).join('');
+}
+
+function pageShell(title, subtitle, content) {
+  return `<section class="subpage"><div class="subpage-heading"><div><div class="page-kicker">MR RAGNAR / TERMINAL</div><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></div></div>${content}</section>`;
+}
+
+function renderAllocationPage() {
+  const total = portfolioTotal();
+  const rows = state.selectedCoins.map(id => {
+    const item = marketItem(id); const value = assetValue(id); const pct = total > 0 ? value / total * 100 : 0;
+    return {id, name:item.name || id, symbol:String(item.symbol || id.split('-')[0]).toUpperCase(), value,pct};
+  }).sort((a,b)=>b.value-a.value);
+  const body = `<div class="stats-grid"><div class="stat-card"><span>Общая стоимость</span><strong>${esc(fmtMoney(total))}</strong></div><div class="stat-card"><span>Монет в списке</span><strong>${rows.length}</strong></div><div class="stat-card"><span>Источник котировок</span><strong class="provider-stat">CoinPaprika</strong></div></div><div class="page-panel"><h3>Распределение портфеля</h3><p class="muted-copy">Доля рассчитывается по указанному количеству каждой монеты и её текущей цене.</p><div class="allocation-list">${rows.map(row=>`<div class="allocation-item"><span>${esc(row.name)} <small>(${esc(row.symbol)})</small></span><div class="allocation-bar"><div class="allocation-fill" style="width:${Math.max(0,Math.min(100,row.pct))}%"></div></div><strong>${row.pct.toFixed(1)}%</strong></div>`).join('') || '<p class="muted-copy">Добавь монеты в настройках.</p>'}</div></div>`;
+  return pageShell('Аналитика','Структура активов на основе введённых количеств и актуальных котировок.',body);
+}
+
+function renderWalletPage() {
+  const body = `<div class="page-panel"><h3>Мой кошелёк</h3><p class="muted-copy">Добавляй монеты через настройки, а количество каждой монеты вводи прямо в списке. Количество и выбранный список сохраняются в текущем браузере.</p><div class="coins-grid-head"><span>Монета</span><span>Цена</span><span>Количество</span><span>Стоимость</span><span>Доля</span><span>24 ч</span></div><div class="coin-list">${state.selectedCoins.map(id=>renderCoinRow(id,portfolioTotal())).join('') || '<div class="empty-list">Список пуст. Открой настройки и добавь монеты.</div>'}</div><div style="margin-top:14px"><button class="secondary-button" data-page="settings">Настроить список монет</button></div></div>`;
+  return pageShell('Кошелёк','Текущие активы и количество, которое ты указал вручную.',body);
+}
+
+function renderStaticPage(page) {
+  const data = STATIC_PAGES[page] || {title:'Раздел', subtitle:'Этот раздел находится в начальной версии терминала.'};
+  const body = `<div class="page-panel"><h3>${esc(data.title)}</h3><p class="muted-copy">${esc(data.subtitle)}</p>${page==='transactions' ? '<div class="transaction-empty"><div class="empty-symbol">⇄</div><h3>Записей о сделках нет</h3><p>В этой версии сайт не подключается к биржам и не получает историю ордеров. Здесь можно будет добавить ручную регистрацию покупок и продаж отдельным обновлением.</p></div>' : ''}${page==='staking' ? '<div class="settings-note">Не подключай сюда seed-фразу или приватные ключи. Для просмотра портфеля они не нужны.</div>' : ''}</div>`;
+  return pageShell(data.title,data.subtitle,body);
+}
+
+function renderSettingsPage() {
+  const body = `<div class="settings-grid">
+    <section class="panel settings-panel"><h3>Добавить криптомонету</h3><p class="muted-copy">Поиск по названию, тикеру или ID. В каталоге доступно до 2 000 монет от поставщика данных; для каждой доступность котировок может отличаться.</p><div class="search-box"><input id="coinSearch" class="search-input" type="search" placeholder="Например: Bitcoin, BTC, Ethereum…" autocomplete="off" aria-label="Поиск криптовалюты"><button id="retryCatalog" class="secondary-button" type="button" title="Перезагрузить каталог">↻</button></div><div id="catalogResults" class="catalog-results"><div class="loading-state">Каталог готовится…</div></div><p class="settings-note">Можно выбрать до 30 монет. Список и количества сохраняются после закрытия сайта в этом же браузере.</p></section>
+    <section class="panel settings-panel"><h3>Ваш список монет</h3><p class="muted-copy">Убери ненужные монеты. Это изменит только отображение в терминале — реальных активов или средств это не меняет.</p><div id="managedCoinList" class="managed-coin-list"></div><div class="settings-note">Котировки автоматически обновляются примерно раз в минуту. Мини-график показывает доступную часовую историю за последние 24 часа.</div><button id="restoreDefaultCoins" class="secondary-button" type="button" style="margin-top:14px">Вернуть стартовый список</button></section>
+  </div>`;
+  return pageShell('Настройки','Настрой отображение своего портфеля без изменения данных на биржах.',body);
+}
+
+function renderProfilePage() {
+  const body = `<div class="page-panel"><h3>Параметры терминала</h3><div class="profile-list"><div class="profile-row"><strong>Пользователь</strong><span>MR Ragnar</span></div><div class="profile-row"><strong>Источник котировок</strong><span>CoinPaprika API</span></div><div class="profile-row"><strong>Обновление цен</strong><span>Примерно раз в 60 секунд</span></div><div class="profile-row"><strong>Хранение настроек</strong><span>LocalStorage браузера</span></div></div><p class="muted-copy" style="margin-top:16px">Персональные настройки доступны в том же браузере на том же устройстве. Для синхронизации компьютера и телефона потребуется подключить облачную базу данных.</p></div>`;
+  return pageShell('Профиль','Информация о текущей конфигурации сайта.',body);
+}
+
+function renderActivePage() {
+  $$('.nav-item').forEach(button => button.classList.toggle('active', button.dataset.page === state.activePage));
+  $('#brandHeader').classList.toggle('hidden', state.activePage !== 'home');
+  const view = $('#pageView');
+  if (!view) return;
+  if (state.activePage === 'home') {
+    view.innerHTML = $('#dashboardTemplate')?.innerHTML || dashboardMarkupFallback();
+    renderDashboard();
+  } else if (state.activePage === 'settings') {
+    view.innerHTML = renderSettingsPage();
+    renderSettings();
+    if (!state.catalog.length && !state.loadingCatalog) loadCatalog();
+  } else if (state.activePage === 'wallet') {
+    view.innerHTML = renderWalletPage();
+  } else if (state.activePage === 'analytics') {
+    view.innerHTML = renderAllocationPage();
+  } else if (state.activePage === 'profile') {
+    view.innerHTML = renderProfilePage();
+  } else {
+    view.innerHTML = renderStaticPage(state.activePage);
+  }
+}
+
+// The dashboard markup is retained in a template so navigation can rebuild the active section.
+function dashboardMarkupFallback() {
+  return `<section class="dashboard-layout"><div class="left-column"><article class="panel balance-panel"><div class="panel-heading"><span class="heading-icon">◈</span><div><p class="eyebrow">ТЕКУЩАЯ СТОИМОСТЬ</p><h2>Общий баланс</h2></div><span class="live-pill"><i></i> LIVE</span></div><div class="balance-number" id="totalBalance">—</div><div class="balance-footer"><span class="balance-subtitle" id="assetCount"></span><button class="text-button" data-page="settings">Управлять активами ↗</button></div></article><article class="panel transactions-panel"><div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">⇄</span><div><p class="eyebrow">АКТИВНОСТЬ</p><h2>Последние транзакции</h2></div></div></div><div class="transaction-empty" id="transactionEmpty"><div class="empty-symbol">⇄</div><h3>История пока пустая</h3><p>Этот сайт пока не подключён к биржевому аккаунту.</p></div><div class="panel-footnote">Список активов не размещает ордера.</div></article></div><div class="right-column"><article class="panel growth-panel"><div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">⌁</span><div><p class="eyebrow">ИСТОРИЯ ВАШИХ ЗАПИСЕЙ</p><h2>График роста портфеля</h2></div></div><button class="secondary-button compact" id="snapshotButton">+ Зафиксировать баланс</button></div><div class="chart-summary"><span id="chartCurrentValue"></span></div><div class="portfolio-chart" id="portfolioChart"></div><div class="chart-axis"><span>Старые записи</span><span>Новые записи</span></div></article><article class="panel coins-panel"><div class="panel-heading panel-heading-row"><div class="heading-title"><span class="heading-icon">◉</span><div><p class="eyebrow">РЫНОЧНЫЕ ДАННЫЕ</p><h2>Ваши монеты</h2></div></div><button class="text-button" data-page="settings">Изменить список ↗</button></div><div class="coins-grid-head"><span>Монета</span><span>Цена</span><span>Количество</span><span>Стоимость</span><span>Доля</span><span>24 ч</span></div><div id="coinList" class="coin-list"></div><div class="coins-footer"><span>Источник данных: CoinPaprika</span><span>Цены отображаются в USD</span></div></article></div></section>`;
+}
+
+function goToPage(page) {
+  if (!['home','wallet','analytics','transactions','staking','settings','profile'].includes(page)) return;
+  state.activePage = page;
+  persist();
+  $('#sidebar')?.classList.remove('open');
+  renderActivePage();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function handleQuantityChange(input) {
+  const id = input.dataset.quantity;
+  if (!id) return;
+  const raw = input.value.trim();
+  if (raw === '') delete state.quantities[id];
+  else {
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value < 0) {
+      showToast('Количество должно быть числом от нуля и выше.');
+      input.value = state.quantities[id] ?? '';
+      return;
+    }
+    state.quantities[id] = value;
+  }
+  persist();
+  renderActivePage();
+}
+
+function handleAveragePriceChange(input) {
+  const id = input.dataset.average;
+  if (!id) return;
+  const raw = input.value.trim();
+  if (raw === '') delete state.avgPrices[id];
+  else {
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value < 0) { showToast('Средняя цена покупки должна быть числом от нуля и выше.'); input.value = state.avgPrices[id] ?? ''; return; }
+    if (value === 0) delete state.avgPrices[id]; else state.avgPrices[id] = value;
+  }
+  persist();
+  renderActivePage();
+}
+
+function addCoin(id) {
+  if (!id || state.selectedCoins.includes(id)) return;
+  if (state.selectedCoins.length >= 30) { showToast('Можно добавить максимум 30 монет.'); return; }
+  state.selectedCoins.push(id);
+  if (!state.market.has(id) && state.catalogMap.has(id)) state.market.set(id,state.catalogMap.get(id));
+  persist();
+  renderActivePage();
+  showToast(`${marketItem(id).name || id} добавлена в список.`);
+  refreshMarketData({silent:true});
+  loadSparkline(id,true);
+}
+
+function removeCoin(id) {
+  const item = marketItem(id);
+  state.selectedCoins = state.selectedCoins.filter(coinId => coinId !== id);
+  persist();
+  renderActivePage();
+  showToast(`${item.name || id} убрана из списка.`);
+}
+
+function recordSnapshot() {
+  const total = portfolioTotal();
+  if (!state.selectedCoins.some(id => quantityOf(id) > 0)) {
+    showToast('Сначала укажи количество хотя бы одной монеты.');
+    return;
+  }
+  state.snapshots.push({date:new Date().toISOString(), value:total});
+  state.snapshots = state.snapshots.slice(-100);
+  persist();
+  renderActivePage();
+  showToast('Стоимость портфеля сохранена в истории.');
+}
+
+function attachGlobalEvents() {
+  document.addEventListener('click', event => {
+    const nav = event.target.closest('[data-page]');
+    if (nav) { goToPage(nav.dataset.page); return; }
+    const add = event.target.closest('[data-add-coin]');
+    if (add && !add.disabled) { addCoin(add.dataset.addCoin); return; }
+    const remove = event.target.closest('[data-remove-coin]');
+    if (remove) { removeCoin(remove.dataset.removeCoin); return; }
+    if (event.target.closest('#snapshotButton')) { recordSnapshot(); return; }
+    if (event.target.closest('#refreshButton')) { refreshMarketData({silent:false}); refreshSparklines(true); return; }
+    if (event.target.closest('#mobileMenuButton')) { $('#sidebar')?.classList.toggle('open'); return; }
+    if (event.target.closest('#retryCatalog')) { state.catalog = []; loadCatalog(true); return; }
+    if (event.target.closest('#restoreDefaultCoins')) {
+      state.selectedCoins = [...DEFAULT_COINS];
+      persist(); renderActivePage(); refreshMarketData({silent:true}); refreshSparklines(true);
+      showToast('Стартовый список восстановлен. Количества сохранены для каждой монеты.');
+      return;
+    }
+  });
+  document.addEventListener('change', event => {
+    const quantityInput = event.target.closest('[data-quantity]');
+    if (quantityInput) { handleQuantityChange(quantityInput); return; }
+    const averageInput = event.target.closest('[data-average]');
+    if (averageInput) handleAveragePriceChange(averageInput);
+  });
+  document.addEventListener('input', event => {
+    if (event.target.id === 'coinSearch') renderCatalogResults(event.target.value);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') $('#sidebar')?.classList.remove('open');
+  });
+}
+
+async function initialize() {
+  attachGlobalEvents();
+  renderActivePage();
+  await loadCatalog();
+  await refreshMarketData({silent:true});
+  refreshSparklines(false);
+  setInterval(() => refreshMarketData({silent:true}), REFRESH_INTERVAL);
+  setInterval(() => refreshSparklines(false), SPARKLINE_INTERVAL);
+}
+
+document.addEventListener('DOMContentLoaded', initialize);
